@@ -1,0 +1,39 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="game-card">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <p class="text-uppercase text-muted small mb-1">Results</p>
+            <h1 class="h3 mb-0">Your play</h1>
+          </div>
+          <span class="badge bg-primary-subtle text-primary-emphasis px-3 py-2 rounded-pill">
+            Total score: <strong><%= @total_score %></strong>
+          </span>
+        </div>
+
+        <div class="mb-3">
+          <p class="result-message mb-2"><%= @message %></p>
+          <p class="text-muted mb-0">Word submitted: <strong><%= @word.present? ? @word : "—" %></strong></p>
+        </div>
+
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="score-chip">
+            <span class="label">Score</span>
+            <strong class="value"><%= @score %></strong>
+          </div>
+          <div class="score-chip reversed">
+            <span class="label">Letters</span>
+            <div class="letters-mini">
+              <% @letters.each do |letter| %>
+                <span><%= letter %></span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <%= link_to "Play again", new_path, class: "btn btn-outline-primary" %>
+      </div>
+    </div>
+  </div>
+</div>
